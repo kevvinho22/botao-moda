@@ -1,0 +1,476 @@
+  <style>
+        /* Estilos adicionais para garantir acessibilidade e foco visual claro */
+        button:focus, a:focus, input:focus {
+            outline: 4px solid #F59E0B !important;
+            outline-offset: 2px;
+        }
+        /* Transições suaves */
+        .modal-transition {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        /* Modo de Alto Contraste */
+        .high-contrast {
+            background-color: #000000 !important;
+            color: #FFFFFF !important;
+        }
+        .high-contrast .bg-white, 
+        .high-contrast .bg-blue-50, 
+        .high-contrast .bg-elderlyLightBlue,
+        .high-contrast .bg-amber-50,
+        .high-contrast .bg-emerald-50 {
+            background-color: #121212 !important;
+            border: 2px solid #FFFFFF !important;
+            color: #FFFFFF !important;
+        }
+        .high-contrast p, .high-contrast h1, .high-contrast h2, .high-contrast h3, .high-contrast span {
+            color: #FFFFFF !important;
+        }
+        .high-contrast button, .high-contrast a {
+            background-color: #000000 !important;
+            color: #FFFF00 !important;
+            border: 3px solid #FFFF00 !important;
+        }
+        .high-contrast button:hover, .high-contrast a:hover {
+            background-color: #FFFF00 !important;
+            color: #000000 !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col transition-colors duration-200" id="app-body">
+
+    <!-- BARRA DE ACESSIBILIDADE SUPERIOR (Fixa) -->
+    <header class="bg-elderlyBlue text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <!-- Ícone de Escudo -->
+                <svg class="w-8 h-8 text-elderlyYellow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+                <h1 class="text-xl md:text-2xl font-bold tracking-tight">Guia Digital Seguro</h1>
+            </div>
+            
+            <!-- Controles de Acessibilidade -->
+            <div class="flex items-center gap-2 flex-wrap" role="toolbar" aria-label="Ferramentas de acessibilidade">
+                <!-- Botão de Alto Contraste -->
+                <button onclick="toggleHighContrast()" class="bg-blue-800 hover:bg-blue-900 border-2 border-white px-3 py-2 rounded-lg text-sm font-bold flex items-center gap-1 cursor-pointer transition-colors" title="Mudar cores para facilitar leitura" aria-label="Alternar alto contraste para melhor leitura">
+                    🌓 Contraste
+                </button>
+                <!-- Botão Diminuir Letra -->
+                <button onclick="changeFontSize(-2)" class="bg-blue-800 hover:bg-blue-900 border-2 border-white w-10 h-10 rounded-lg text-lg font-bold cursor-pointer flex items-center justify-center transition-colors" title="Diminuir tamanho da letra" aria-label="Diminuir tamanho da letra">
+                    A-
+                </button>
+                <!-- Botão Aumentar Letra -->
+                <button onclick="changeFontSize(2)" class="bg-blue-800 hover:bg-blue-900 border-2 border-white w-10 h-10 rounded-lg text-xl font-bold cursor-pointer flex items-center justify-center transition-colors" title="Aumentar tamanho da letra" aria-label="Aumentar tamanho da letra">
+                    A+
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- INTRODUÇÃO AMIGÁVEL -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 md:py-10 pb-28">
+        
+        <!-- Cartão de Boas-vindas -->
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border-2 border-blue-100 mb-8">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-elderlyBlue mb-3" id="main-title">Olá! Seja muito bem-vindo(a).</h2>
+            <p class="text-lg md:text-xl text-slate-700 leading-relaxed mb-4">
+                A internet é um lugar maravilhoso para conversar com a família, ver fotos e aprender coisas novas! 
+                Este site foi feito especialmente para você aprender a se proteger de pessoas mal-intencionadas de forma simples e direta.
+            </p>
+            <div class="bg-amber-50 border-l-8 border-amber-500 p-4 rounded-r-xl flex items-start gap-3">
+                <span class="text-3xl" aria-hidden="true">💡</span>
+                <p class="text-md md:text-lg text-amber-900 font-medium">
+                    <strong>Dica de ouro:</strong> Use os botões azuis <span class="bg-blue-100 text-blue-900 px-2 py-0.5 rounded text-sm font-bold">🔊 Ouvir Texto</span> ao lado de cada conselho para que o computador leia as dicas em voz alta para você!
+                </p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: DICAS DE SEGURANÇA -->
+        <section aria-labelledby="dicas-titulo">
+            <h2 id="dicas-titulo" class="text-2xl md:text-3xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                🛡️ Dicas Importantes de Segurança
+            </h2>
+
+            <div class="grid gap-6">
+                <!-- DICA 1: O golpe do parente no WhatsApp -->
+                <article class="bg-white rounded-3xl p-6 shadow-sm border-2 border-emerald-100 relative overflow-hidden">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-emerald-100 text-emerald-800 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold" aria-hidden="true">1</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-emerald-800" id="tip-title-1">O Golpe do Parente com Número Novo</h3>
+                        </div>
+                        <button onclick="speakText('tip-text-1')" class="bg-elderlyBlue hover:bg-blue-800 text-white font-bold px-4 py-2 rounded-xl text-md flex items-center justify-center gap-2 cursor-pointer shadow-sm self-start transition-transform hover:scale-105" aria-label="Ouvir conselho sobre o golpe do parente com número novo">
+                            🔊 Ouvir Texto
+                        </button>
+                    </div>
+                    <div id="tip-text-1">
+                        <p class="text-lg md:text-xl text-slate-700 leading-relaxed mb-4">
+                            Se alguém mandar mensagem no seu WhatsApp dizendo que é seu filho, neto ou parente, usando um <strong>número de telefone diferente</strong> e pedindo dinheiro urgência, <strong>não envie nada!</strong>
+                        </p>
+                        <p class="text-lg md:text-xl font-bold text-emerald-800 bg-emerald-50 p-4 rounded-2xl border-l-4 border-emerald-500">
+                            👉 O que fazer: Desligue e faça uma ligação normal ou de vídeo para o número antigo do seu parente para confirmar se realmente é ele antes de transferir qualquer dinheiro.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- DICA 2: Ligações de bancos falsos -->
+                <article class="bg-white rounded-3xl p-6 shadow-sm border-2 border-blue-100 relative overflow-hidden">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-blue-100 text-blue-800 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold" aria-hidden="true">2</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-blue-800" id="tip-title-2">A Falsa Ligação do Banco</h3>
+                        </div>
+                        <button onclick="speakText('tip-text-2')" class="bg-elderlyBlue hover:bg-blue-800 text-white font-bold px-4 py-2 rounded-xl text-md flex items-center justify-center gap-2 cursor-pointer shadow-sm self-start transition-transform hover:scale-105" aria-label="Ouvir conselho sobre a falsa ligação do banco">
+                            🔊 Ouvir Texto
+                        </button>
+                    </div>
+                    <div id="tip-text-2">
+                        <p class="text-lg md:text-xl text-slate-700 leading-relaxed mb-4">
+                            Pessoas fingindo trabalhar no banco podem ligar dizendo que sua conta foi invadida ou que clonaram o seu cartão de crédito. Elas tentam fazer você ir ao caixa eletrônico ou mandar um motoboy buscar seu cartão físico.
+                        </p>
+                        <p class="text-lg md:text-xl font-bold text-blue-800 bg-blue-50 p-4 rounded-2xl border-l-4 border-blue-500">
+                            👉 O que fazer: O seu banco <strong>nunca</strong> liga pedindo sua senha ou pedindo para buscar o seu cartão físico em casa. Se receber essa ligação, desligue imediatamente e vá falar com o gerente da sua agência.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- DICA 3: Cuidado com Links e Prêmios -->
+                <article class="bg-white rounded-3xl p-6 shadow-sm border-2 border-amber-100 relative overflow-hidden">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-amber-100 text-amber-800 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold" aria-hidden="true">3</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-amber-800" id="tip-title-3">Prêmios, Sorteios e Links Suspeitos</h3>
+                        </div>
+                        <button onclick="speakText('tip-text-3')" class="bg-elderlyBlue hover:bg-blue-800 text-white font-bold px-4 py-2 rounded-xl text-md flex items-center justify-center gap-2 cursor-pointer shadow-sm self-start transition-transform hover:scale-105" aria-label="Ouvir conselho sobre prêmios e links suspeitos">
+                            🔊 Ouvir Texto
+                        </button>
+                    </div>
+                    <div id="tip-text-3">
+                        <p class="text-lg md:text-xl text-slate-700 leading-relaxed mb-4">
+                            Às vezes, chegam mensagens no celular dizendo que você ganhou um grande prêmio, sorteio de marca famosa ou dinheiro do governo. Elas sempre trazem um "link azul" para você clicar.
+                        </p>
+                        <p class="text-lg md:text-xl font-bold text-amber-900 bg-amber-50 p-4 rounded-2xl border-l-4 border-amber-500">
+                            👉 O que fazer: Se você não participou de nenhum sorteio, não clique no link! É golpe para roubar seus dados pessoais. Apague a mensagem sem medo.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- DICA 4: Proteja suas senhas -->
+                <article class="bg-white rounded-3xl p-6 shadow-sm border-2 border-indigo-100 relative overflow-hidden">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-indigo-100 text-indigo-800 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold" aria-hidden="true">4</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-indigo-800" id="tip-title-4">Como Criar e Guardar Suas Senhas</h3>
+                        </div>
+                        <button onclick="speakText('tip-text-4')" class="bg-elderlyBlue hover:bg-blue-800 text-white font-bold px-4 py-2 rounded-xl text-md flex items-center justify-center gap-2 cursor-pointer shadow-sm self-start transition-transform hover:scale-105" aria-label="Ouvir conselho sobre criação e armazenamento de senhas">
+                            🔊 Ouvir Texto
+                        </button>
+                    </div>
+                    <div id="tip-text-4">
+                        <p class="text-lg md:text-xl text-slate-700 leading-relaxed mb-4">
+                            Não use senhas muito fáceis, como seu ano de nascimento, nome de netos ou números sequenciais de "1 a 6". Evite também anotar as senhas atrás do celular ou do cartão de crédito.
+                        </p>
+                        <p class="text-lg md:text-xl font-bold text-indigo-800 bg-indigo-50 p-4 rounded-2xl border-l-4 border-indigo-500">
+                            👉 O que fazer: Escreva suas senhas em um caderno físico que fique guardado com carinho e segurança na sua gaveta em casa. Se puder, adicione símbolos especiais como @, # ou * na senha.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: TESTE DE CONHECIMENTO INTERATIVO -->
+        <section class="mt-12 bg-white rounded-3xl p-6 md:p-8 shadow-sm border-2 border-amber-200" aria-labelledby="quiz-titulo">
+            <h2 id="quiz-titulo" class="text-2xl md:text-3xl font-bold text-slate-800 mb-3 flex items-center gap-2">
+                ✏️ Jogo Rápido: É Golpe ou Verdade?
+            </h2>
+            <p class="text-lg text-slate-600 mb-6">
+                Teste o que você aprendeu hoje! Clique na opção que achar correta para ver a resposta.
+            </p>
+
+            <div class="space-y-6">
+                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200">
+                    <p class="text-lg md:text-xl font-bold text-slate-800 mb-4">
+                        Pergunta: "Recebi um telefonema de alguém dizendo que é da segurança do meu banco, avisando que meu cartão foi clonado. O atendente pediu para eu digitar a minha senha no teclado do celular. O que eu faço?"
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <!-- Opção Correta -->
+                        <button onclick="showQuizFeedback(true)" class="bg-white hover:bg-emerald-50 border-3 border-emerald-600 hover:border-emerald-700 text-emerald-800 font-bold p-4 rounded-2xl text-lg text-left cursor-pointer transition-all flex items-start gap-3 shadow-sm">
+                            <span class="text-2xl" aria-hidden="true">❌</span>
+                            <span><strong>É GOLPE!</strong> Desligo na hora e não digito nada no celular.</span>
+                        </button>
+                        <!-- Opção Incorreta -->
+                        <button onclick="showQuizFeedback(false)" class="bg-white hover:bg-rose-50 border-3 border-rose-600 hover:border-rose-700 text-rose-800 font-bold p-4 rounded-2xl text-lg text-left cursor-pointer transition-all flex items-start gap-3 shadow-sm">
+                            <span class="text-2xl" aria-hidden="true">💳</span>
+                            <span><strong>Digito a senha</strong>, pois a pessoa parece confiável e educada.</span>
+                        </button>
+                    </div>
+
+                    <!-- Mensagens de Retorno do Quiz -->
+                    <div id="quiz-success" class="hidden mt-4 p-4 bg-emerald-100 text-emerald-900 border-2 border-emerald-300 rounded-xl flex items-center gap-3">
+                        <span class="text-3xl" aria-hidden="true">🎉</span>
+                        <div>
+                            <p class="font-extrabold text-lg">Parabéns! Você acertou em cheio!</p>
+                            <p class="text-md">Os golpistas costumam ser muito educados ao telefone, mas lembre-se: nenhum banco pede sua senha por ligação ou mensagem.</p>
+                        </div>
+                    </div>
+                    <div id="quiz-error" class="hidden mt-4 p-4 bg-rose-100 text-rose-900 border-2 border-rose-300 rounded-xl flex items-center gap-3">
+                        <span class="text-3xl" aria-hidden="true">⚠️</span>
+                        <div>
+                            <p class="font-extrabold text-lg">Atenção! Cuidado!</p>
+                            <p class="text-md">Nunca digite suas senhas ou passe dados ao telefone para quem ligou para você. Desligue imediatamente e ligue para o número do banco que fica atrás do seu cartão.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: CONFIGURAR CONTATO DE EMERGÊNCIA -->
+        <section class="mt-8 bg-blue-50 rounded-3xl p-6 shadow-sm border-2 border-blue-200" aria-labelledby="contato-config-titulo">
+            <h3 id="contato-config-titulo" class="text-xl md:text-2xl font-bold text-elderlyBlue mb-2">
+                ✍️ Cadastrar seu Contato de Confiança
+            </h3>
+            <p class="text-md md:text-lg text-slate-700 mb-4">
+                Coloque aqui o nome e o número de celular de um filho, filha, neto ou amigo em quem você confia muito. Assim, o botão de emergência poderá ligar diretamente para essa pessoa!
+            </p>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label for="contact-name" class="block text-md font-bold text-slate-700 mb-1">Nome da pessoa de confiança:</label>
+                    <input type="text" id="contact-name" placeholder="Exemplo: Maria (Minha Filha)" class="w-full p-3 text-lg border-2 border-slate-300 rounded-xl bg-white" aria-label="Nome da pessoa de confiança">
+                </div>
+                <div>
+                    <label for="contact-phone" class="block text-md font-bold text-slate-700 mb-1">Número do telefone com DDD:</label>
+                    <input type="tel" id="contact-phone" placeholder="Exemplo: 11999998888" class="w-full p-3 text-lg border-2 border-slate-300 rounded-xl bg-white" aria-label="Número do telefone com DDD">
+                </div>
+            </div>
+            <button onclick="saveEmergencyContact()" class="mt-4 bg-elderlyBlue hover:bg-blue-800 text-white font-extrabold px-6 py-3 rounded-2xl text-lg flex items-center justify-center gap-2 cursor-pointer shadow-md transition-transform hover:scale-105">
+                💾 Salvar Contato de Confiança
+            </button>
+            <div id="save-feedback" class="hidden mt-3 text-emerald-800 font-bold flex items-center gap-2">
+                ✅ Contato salvo e adicionado ao seu botão SOS!
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-slate-800 text-slate-200 py-6 mt-auto text-center border-t-2 border-slate-700">
+        <div class="max-w-4xl mx-auto px-4 text-md">
+            <p class="font-bold">Guia Digital Seguro — Criado com carinho para facilitar sua vida.</p>
+            <p class="text-slate-400 mt-2 text-sm">Todas as informações são educativas. Use a internet com tranquilidade e segurança!</p>
+        </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE DE EMERGÊNCIA (SOS) -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button onclick="openEmergencyModal()" class="bg-elderlyRed hover:bg-elderlyDarkRed text-white font-black text-xl md:text-2xl px-6 py-5 rounded-full shadow-2xl flex items-center gap-3 animate-pulse border-4 border-white cursor-pointer active:scale-95 transition-transform" aria-haspopup="dialog" aria-controls="emergency-modal" aria-label="Botão de ajuda rápida. Clique para abrir opções de emergência.">
+            <!-- Ícone de Telefone de Emergência -->
+            <svg class="w-8 h-8 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+            </svg>
+            <span>AJUDA / SOS</span>
+        </button>
+    </div>
+
+    <!-- MODAL DE EMERGÊNCIA -->
+    <div id="emergency-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- Fundo Escuro Desfocado -->
+        <div class="fixed inset-0 bg-slate-900 bg-opacity-80 transition-opacity" onclick="closeEmergencyModal()"></div>
+
+        <!-- Conteúdo do Modal -->
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl border-4 border-elderlyRed transform scale-95 transition-all duration-300">
+                
+                <!-- Cabeçalho do Modal -->
+                <div class="text-center mb-6">
+                    <div class="bg-rose-100 text-elderlyRed w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-elderlyRed animate-bounce" aria-hidden="true">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-black text-elderlyRed" id="modal-title">Precisa de Ajuda?</h2>
+                    <p class="text-lg md:text-xl text-slate-700 mt-2 font-medium">Toque em uma das opções abaixo para fazer a ligação direto do celular.</p>
+                </div>
+
+                <!-- Lista de Botões de Ligação -->
+                <div class="space-y-4">
+                    <!-- Opção 1: Chamar a Polícia Militar -->
+                    <a id="police-btn" href="tel:190" class="flex items-center justify-between p-5 bg-blue-900 hover:bg-slate-900 text-white rounded-2xl border-3 border-transparent transition-all shadow-md group">
+                        <div class="flex items-center gap-4">
+                            <span class="text-4xl" aria-hidden="true">👮‍♂️</span>
+                            <div class="text-left">
+                                <p class="text-xl md:text-2xl font-black">Ligar para Polícia</p>
+                                <p class="text-md text-blue-200">Discar número 190</p>
+                            </div>
+                        </div>
+                        <span class="text-3xl text-yellow-300 group-hover:translate-x-1 transition-transform" aria-hidden="true">📞</span>
+                    </a>
+
+                    <!-- Opção 2: Chamar o SAMU (Ambulância) -->
+                    <a id="samu-btn" href="tel:192" class="flex items-center justify-between p-5 bg-red-600 hover:bg-red-700 text-white rounded-2xl border-3 border-transparent transition-all shadow-md group">
+                        <div class="flex items-center gap-4">
+                            <span class="text-4xl" aria-hidden="true">🚑</span>
+                            <div class="text-left">
+                                <p class="text-xl md:text-2xl font-black">Ligar para o SAMU</p>
+                                <p class="text-md text-red-200">Discar número 192</p>
+                            </div>
+                        </div>
+                        <span class="text-3xl text-white group-hover:translate-x-1 transition-transform" aria-hidden="true">📞</span>
+                    </a>
+
+                    <!-- Opção 3: Contato de Confiança Personalizado -->
+                    <div id="custom-contact-container" class="hidden">
+                        <a id="custom-contact-btn" href="tel:" class="flex items-center justify-between p-5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl border-3 border-transparent transition-all shadow-md group">
+                            <div class="flex items-center gap-4">
+                                <span class="text-4xl" aria-hidden="true">❤️</span>
+                                <div class="text-left">
+                                    <p class="text-xl md:text-2xl font-black" id="modal-custom-name">Contato Salvo</p>
+                                    <p class="text-md text-emerald-200" id="modal-custom-phone">Número de celular</p>
+                                </div>
+                            </div>
+                            <span class="text-3xl text-white group-hover:translate-x-1 transition-transform" aria-hidden="true">📞</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Botão de Fechar -->
+                <button onclick="closeEmergencyModal()" id="close-modal-btn" class="mt-6 w-full py-4 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-2xl font-black text-lg border-2 border-slate-300 cursor-pointer text-center transition-colors">
+                    ❌ FECHAR JANELA
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT DE INTERAÇÃO E ACESSIBILIDADE -->
+    <script>
+        // Configuração inicial do tamanho da fonte padrão
+        let currentFontSize = 18; // Base em pixels
+
+        // Função para mudar o tamanho da fonte global
+        function changeFontSize(action) {
+            currentFontSize += action;
+            // Limites saudáveis de tamanho de fonte
+            if (currentFontSize < 16) currentFontSize = 16;
+            if (currentFontSize > 28) currentFontSize = 28;
+            
+            // Aplica no body do documento
+            document.body.style.fontSize = currentFontSize + 'px';
+        }
+
+        // Função para Alternar Alto Contraste (Cores simplificadas preto/branco/amarelo)
+        function toggleHighContrast() {
+            const body = document.getElementById('app-body');
+            body.classList.toggle('high-contrast');
+        }
+
+        // Função de Sintetizador de Voz (Leitura acessível)
+        function speakText(elementId) {
+            // Cancela leituras anteriores que possam estar rodando para não confundir o usuário
+            window.speechSynthesis.cancel();
+
+            const textToRead = document.getElementById(elementId).innerText;
+            const speech = new SpeechSynthesisUtterance();
+            speech.text = textToRead;
+            speech.lang = 'pt-BR';
+            speech.rate = 0.9; // Velocidade ligeiramente reduzida para melhor clareza de idosos
+            speech.pitch = 1.0;
+
+            window.speechSynthesis.speak(speech);
+        }
+
+        // Gerenciamento de Fechar/Abrir o Modal de Emergência
+        function openEmergencyModal() {
+            const modal = document.getElementById('emergency-modal');
+            modal.classList.remove('hidden');
+            // Acessibilidade: Trava o foco dentro do modal ao abrir
+            document.getElementById('close-modal-btn').focus();
+            
+            // Carrega contato de confiança salvo se houver
+            loadEmergencyContactInModal();
+        }
+
+        function closeEmergencyModal() {
+            const modal = document.getElementById('emergency-modal');
+            modal.classList.add('hidden');
+        }
+
+        // Permite fechar o modal apertando a tecla ESC no teclado
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeEmergencyModal();
+            }
+        });
+
+        // Feedback visual do jogo interativo (Quiz)
+        function showQuizFeedback(isCorrect) {
+            const successDiv = document.getElementById('quiz-success');
+            const errorDiv = document.getElementById('quiz-error');
+            
+            if (isCorrect) {
+                successDiv.classList.remove('hidden');
+                errorDiv.classList.add('hidden');
+            } else {
+                errorDiv.classList.remove('hidden');
+                successDiv.classList.add('hidden');
+            }
+        }
+
+        // Salvar Contato de Confiança Localmente
+        function saveEmergencyContact() {
+            const name = document.getElementById('contact-name').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+            const feedback = document.getElementById('save-feedback');
+
+            if (name === "" || phone === "") {
+                alert("Por favor, preencha os dois campos (Nome e Telefone) para podermos salvar.");
+                return;
+            }
+
+            // Salva no navegador usando LocalStorage
+            localStorage.setItem('emergency_name', name);
+            localStorage.setItem('emergency_phone', phone);
+
+            feedback.classList.remove('hidden');
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 5000);
+            
+            loadEmergencyContactInModal();
+        }
+
+        // Carrega o contato de confiança cadastrado para o modal de forma transparente
+        function loadEmergencyContactInModal() {
+            const savedName = localStorage.getItem('emergency_name');
+            const savedPhone = localStorage.getItem('emergency_phone');
+            const container = document.getElementById('custom-contact-container');
+            const btn = document.getElementById('custom-contact-btn');
+            const labelName = document.getElementById('modal-custom-name');
+            const labelPhone = document.getElementById('modal-custom-phone');
+
+            if (savedName && savedPhone) {
+                // Formata o número para discagem limpa (tel:)
+                const cleanPhone = savedPhone.replace(/\D/g, ''); // Remove não-números
+                
+                labelName.innerText = "Ligar para " + savedName;
+                labelPhone.innerText = "Discar " + savedPhone;
+                btn.href = "tel:" + cleanPhone;
+                
+                container.classList.remove('hidden');
+            } else {
+                container.classList.add('hidden');
+            }
+        }
+
+        // Tenta pré-carregar os campos se já houver algo salvo
+        window.onload = function() {
+            const savedName = localStorage.getItem('emergency_name');
+            const savedPhone = localStorage.getItem('emergency_phone');
+            
+            if (savedName) document.getElementById('contact-name').value = savedName;
+            if (savedPhone) document.getElementById('contact-phone').value = savedPhone;
+            
+            loadEmergencyContactInModal();
+        };
+    </script>
+</body>
+</html>
